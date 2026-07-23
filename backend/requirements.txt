@@ -1,0 +1,70 @@
+﻿# ============================================================
+# requirements.txt  — Fixed & Complete
+# Run:  pip install -r requirements.txt
+# ============================================================
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.9.2
+python-multipart==0.0.6
+
+# LLM & AI
+sentence-transformers==2.7.0        # was 2.2.2 — caused import errors on newer torch
+chromadb==0.4.24                    # was 0.4.18 — had Settings import bug
+# torch 2.1.1 is unavailable on Python 3.13; use the current compatible wheel
+torch==2.6.0
+transformers==4.46.2                # bumped for compatibility (py3.13 wheels)
+
+# Document Processing
+pdfplumber==0.10.3
+pypdf==3.17.1
+python-docx==1.1.0
+python-pptx==0.6.23
+# Use numpy 2.x with compatibility shim (see services/vector_store.py)
+numpy==2.1.3
+pandas==2.2.3
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Image Processing
+Pillow==11.1.0
+# Newer build supports NumPy 2.x ABI on Python 3.13
+opencv-python-headless==4.10.0.84   # headless = no GUI deps, avoids libGL errors
+pytesseract==0.3.10
+
+# ✅ FIXED: Audio Processing — both were MISSING from original
+moviepy==1.0.3
+edge-tts==6.1.9
+pydub==0.25.1
+audioop-lts==0.2.2
+soundfile==0.12.1
+kokoro-onnx==0.5.0
+
+# HTTP & Async
+aiohttp==3.9.1
+httpx==0.25.2
+requests==2.31.0
+
+# Database (sqlite3 is built-in, no install needed)
+
+# Utilities
+python-dotenv==1.0.0
+
+# ✅ Web image search (free, no API key)
+duckduckgo-search==6.1.9
+
+# ✅ ADDED: Groq SDK (optional — you're using raw aiohttp but this is cleaner)
+# groq==0.9.0
+
+# ✅ ADDED: Better JSON parsing robustness
+orjson==3.10.7
+
+# ─── Install order tip ───────────────────────────────────────
+# If you see "No module named X" errors, install in this order:
+#   pip install torch==2.1.1
+#   pip install sentence-transformers==2.7.0
+#   pip install chromadb==0.4.24
+#   pip install moviepy==1.0.3 edge-tts==6.1.9
+#   pip install -r requirements.txt   ← rest of packages
+# ─────────────────────────────────────────────────────────────
