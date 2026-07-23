@@ -49,10 +49,12 @@ Built with **Next.js (React)** on the frontend and **FastAPI (Python)** on the b
   - Excel sheets are chunked and their numeric columns are analyzed automatically.
 - Text is chunked, embedded, and stored in a local vector database (Chroma DB) for fast semantic retrieval.
 
-###  Chat & Q&A
+### 💬 Chat & Q&A
 - Real-time, streaming chat answers grounded only in the uploaded document (RAG).
 - **Embedding-based topic filtering** — a relevance gate that scores retrieved chunks against the query so answers stay on-topic instead of pulling in loosely related content.
 - **Per-document conversational memory** — the assistant remembers document summaries, key insights, and extracted facts across a session so follow-up questions stay contextual.
+- **In-chat image generation** — ask it to generate an image (e.g. "generate an image of this") and it will create one grounded strictly in the uploaded document's content, not general/outside knowledge.
+
 
 ###  Content Generation
 - **Summarization** — configurable-length summaries of long documents.
